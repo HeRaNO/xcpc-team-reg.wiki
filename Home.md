@@ -1,6 +1,1 @@
 Welcome to the xcpc-team-reg wiki!
-
-[中文版](https://herano.github.io/2021/04/03/XCPC-Team-Registration-%E7%9A%84%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3/)
-
-正在搬迁中……  
-WIP...
