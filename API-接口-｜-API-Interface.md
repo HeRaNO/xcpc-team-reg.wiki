@@ -596,6 +596,7 @@ type JoinTeamRequest struct {
 - 第二列：队伍名称
 - 第三列：队伍组织，如果队员中存在非认证队员，队伍组织为 `TeamAffiliation`，否则统一为 `UESTC`
 - 接下来的每三列：队员姓名、队员学院，队员学号
+- 最后一列是一个字符串，如果队员中存在非认证队员，则为 `observer`，否则为 `participant`
 
 #### 权限
 
