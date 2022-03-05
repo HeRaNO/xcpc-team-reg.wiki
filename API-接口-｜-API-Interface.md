@@ -452,13 +452,13 @@ type UserVerifyStu struct {
 ``` go
 type TeamInfoModify struct {
 	TeamName       string `json:"team_name"`
-	TeamAffliation string `json:"team_affliation"`
+	TeamAffiliation string `json:"team_affiliation"`
 }
 ```
 
 其中：
 - `team_name`：队伍名称
-- `team_affliation`：队伍组织
+- `team_affiliation`：队伍组织
 
 #### 响应数据结构
 
@@ -483,13 +483,13 @@ type TeamInfoModify struct {
 ``` go
 type TeamInfoModify struct {
 	TeamName       string `json:"team_name"`
-	TeamAffliation string `json:"team_affliation"`
+	TeamAffiliation string `json:"team_affiliation"`
 }
 ```
 
 其中：
 - `team_name`：队伍名称
-- `team_affliation`：队伍组织
+- `team_affiliation`：队伍组织
 
 #### 响应数据结构
 
