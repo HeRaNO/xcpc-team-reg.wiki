@@ -309,6 +309,7 @@ type UserInfo struct {
 	School     string `json:"school"`
 	StuID      string `json:"stuid"`
 	BelongTeam int64  `json:"teamid"`
+	IsUESTCStu int    `json:"is_uestc_stu"`
 }
 ```
 
@@ -317,6 +318,7 @@ type UserInfo struct {
 - `school`：用户所属学院
 - `stuid`：用户学号
 - `teamid`：用户所属队伍编号，`0` 为未加入任何队伍
+- `is_uestc_stu`：是否已经认证，`1` 表示已认证，`0` 表示未认证
 
 #### 权限
 
@@ -396,6 +398,39 @@ type UserInfoModify struct {
 
 任意登录的用户。
 
+### `/api/verifyStuID`
+
+#### 方法
+
+`POST`
+
+#### 作用
+
+用户认证学生身份。
+
+#### 请求数据结构
+
+``` go
+type UserVerifyStu struct {
+	StuID      string `json:"stu_id"`
+	EmailToken string `json:"email_token"`
+	Action     string `json:"action"`
+}
+```
+
+其中：
+- `stu_id`：用户学号
+- `email_token`：邮箱验证码，在请求此接口前应先用学生邮箱请求 `/api/verifyEmail` 接口，`Type` 的值为常量字符串 `verify`
+- `action`：一常量字符串 `verify`
+
+#### 响应数据结构
+
+返回一个常量字符串 `ok`。
+
+#### 权限
+
+任意登录的用户。
+
 ### `/api/modifyTeamInfo`
 
 #### 方法
@@ -410,12 +445,14 @@ type UserInfoModify struct {
 
 ``` go
 type TeamInfoModify struct {
-	TeamName string `json:"team_name"`
+	TeamName       string `json:"team_name"`
+	TeamAffliation string `json:"team_affliation"`
 }
 ```
 
 其中：
 - `team_name`：队伍名称
+- `team_affliation`：队伍组织
 
 #### 响应数据结构
 
@@ -439,12 +476,14 @@ type TeamInfoModify struct {
 
 ``` go
 type TeamInfoModify struct {
-	TeamName string `json:"team_name"`
+	TeamName       string `json:"team_name"`
+	TeamAffliation string `json:"team_affliation"`
 }
 ```
 
 其中：
 - `team_name`：队伍名称
+- `team_affliation`：队伍组织
 
 #### 响应数据结构
 
@@ -549,6 +588,7 @@ type JoinTeamRequest struct {
 
 - 第一列：队伍 ID
 - 第二列：队伍名称
+- 第三列：队伍组织，如果队员中存在非认证队员，队伍组织为 `TeamAffiliation`，否则统一为 `UESTC`
 - 接下来的每三列：队员姓名、队员学院，队员学号
 
 #### 权限
