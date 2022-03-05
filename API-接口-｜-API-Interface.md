@@ -342,13 +342,14 @@ type UserInfo struct {
 
 ``` go
 type TeamInfo struct {
-	TeamID       int64      `json:"team_id"`
-	TeamName     string     `json:"team_name"`
-	TeamAccount  string     `json:"account"`
-	TeamPassword string     `json:"password"`
-	InviteToken  string     `json:"invite_token"`
-	TeamMember   []UserInfo `json:"member"`
-	MemberCnt    int        `json:"mem_cnt"`
+	TeamID         int64      `json:"team_id"`
+	TeamName       string     `json:"team_name"`
+	TeamAccount    string     `json:"account"`
+	TeamPassword   string     `json:"password"`
+	InviteToken    string     `json:"invite_token"`
+	TeamMember     []UserInfo `json:"member"`
+	MemberCnt      int        `json:"mem_cnt"`
+	TeamAffiliation string     `json:"affiliation"`
 }
 ```
 
@@ -360,6 +361,7 @@ type TeamInfo struct {
 - `invite_token`：队伍邀请码
 - `member`：队伍中所有队员的信息
 - `mem_cnt`：队伍中队员总数
+- `affiliation`：队伍所属组织
 
 #### 权限
 
@@ -378,10 +380,10 @@ type TeamInfo struct {
 #### 请求数据结构
 
 ``` go
-type UserInfoModify struct {
-	Name   string `gorm:"column:user_name" json:"name"`
-	School int    `gorm:"column:school" json:"school"`
-	StuID  string `gorm:"column:stu_id" json:"stuid"`
+type UserInfoModifyReq struct {
+	Name   string  `json:"name"`
+	School int     `json:"school"`
+	StuID  *string `json:"stuid,omitempty"`
 }
 ```
 
@@ -397,6 +399,10 @@ type UserInfoModify struct {
 #### 权限
 
 任意登录的用户。
+
+#### 副作用
+
+如果修改一个已经认证的学号，原学号和新学号都将取消认证状态。
 
 ### `/api/verifyStuID`
 
