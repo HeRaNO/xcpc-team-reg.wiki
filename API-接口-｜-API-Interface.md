@@ -342,13 +342,13 @@ type UserInfo struct {
 
 ``` go
 type TeamInfo struct {
-	TeamID         int64      `json:"team_id"`
-	TeamName       string     `json:"team_name"`
-	TeamAccount    string     `json:"account"`
-	TeamPassword   string     `json:"password"`
-	InviteToken    string     `json:"invite_token"`
-	TeamMember     []UserInfo `json:"member"`
-	MemberCnt      int        `json:"mem_cnt"`
+	TeamID          int64      `json:"team_id"`
+	TeamName        string     `json:"team_name"`
+	TeamAccount     string     `json:"account"`
+	TeamPassword    string     `json:"password"`
+	InviteToken     string     `json:"invite_token"`
+	TeamMember      []UserInfo `json:"member"`
+	MemberCnt       int        `json:"mem_cnt"`
 	TeamAffiliation string     `json:"affiliation"`
 }
 ```
@@ -418,16 +418,36 @@ type UserInfoModifyReq struct {
 
 ``` go
 type UserVerifyStu struct {
-	StuID      string `json:"stu_id"`
 	EmailToken string `json:"email_token"`
 	Action     string `json:"action"`
 }
 ```
 
 其中：
-- `stu_id`：用户学号
 - `email_token`：邮箱验证码，在请求此接口前应先用学生邮箱请求 `/api/verifyEmail` 接口，`Type` 的值为常量字符串 `verify`
 - `action`：一常量字符串 `verify`
+
+#### 响应数据结构
+
+返回一个常量字符串 `ok`。
+
+#### 权限
+
+任意登录的用户。
+
+### `/api/sendVerifyEmail`
+
+#### 方法
+
+`POST`
+
+#### 作用
+
+请求发送认证学生身份验证码，直接发送到学生邮箱，邮箱地址由后端拼接。
+
+#### 请求数据结构
+
+不需携带任何数据。
 
 #### 响应数据结构
 
@@ -451,7 +471,7 @@ type UserVerifyStu struct {
 
 ``` go
 type TeamInfoModify struct {
-	TeamName       string `json:"team_name"`
+	TeamName        string `json:"team_name"`
 	TeamAffiliation string `json:"team_affiliation"`
 }
 ```
@@ -482,7 +502,7 @@ type TeamInfoModify struct {
 
 ``` go
 type TeamInfoModify struct {
-	TeamName       string `json:"team_name"`
+	TeamName        string `json:"team_name"`
 	TeamAffiliation string `json:"team_affiliation"`
 }
 ```
