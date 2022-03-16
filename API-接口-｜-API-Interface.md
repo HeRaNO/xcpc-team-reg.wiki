@@ -170,6 +170,7 @@ type UserRegister struct {
 	Email      string `json:"email"`
 	School     int    `json:"school"`
 	StuID      string `json:"stuid"`
+	Tshirt     string `json:"tshirt"`
 	EmailToken string `json:"email_token"`
 	PwdToken   string `json:"pwd_token"`
 	Action     string `json:"action"`
@@ -181,6 +182,7 @@ type UserRegister struct {
 - `email`：用户邮箱
 - `school`：用户学院 ID
 - `stuid`：用户学号
+- `tshirt`：用户 T 恤衫大小
 - `email_token`：邮箱验证码，用户需要先请求一个邮箱验证码
 - `pwd_token`：密码加密后的值
 - `action`：当前在进行的操作，应为一常量字符串 `register`
@@ -309,6 +311,7 @@ type UserInfo struct {
 	School     string `json:"school"`
 	StuID      string `json:"stuid"`
 	BelongTeam int64  `json:"teamid"`
+	Tshirt     string `json:"tshirt"`
 	IsUESTCStu int    `json:"is_uestc_stu"`
 }
 ```
@@ -318,6 +321,7 @@ type UserInfo struct {
 - `school`：用户所属学院
 - `stuid`：用户学号
 - `teamid`：用户所属队伍编号，`0` 为未加入任何队伍
+- `tshirt`：用户 T 恤衫大小
 - `is_uestc_stu`：是否已经认证，`1` 表示已认证，`0` 表示未认证
 
 #### 权限
@@ -383,6 +387,7 @@ type TeamInfo struct {
 type UserInfoModifyReq struct {
 	Name   string  `json:"name"`
 	School int     `json:"school"`
+	Tshirt string  `json:"tshirt"`
 	StuID  *string `json:"stuid,omitempty"`
 }
 ```
@@ -390,6 +395,7 @@ type UserInfoModifyReq struct {
 其中：
 - `name`：用户真实姓名
 - `school`：用户学院
+- `tshirt`：用户 T 恤衫大小
 - `stuid`：用户学号
 
 #### 响应数据结构
@@ -615,7 +621,7 @@ type JoinTeamRequest struct {
 - 第一列：队伍 ID
 - 第二列：队伍名称
 - 第三列：队伍组织，如果队员中存在非认证队员，队伍组织为 `TeamAffiliation`，否则统一为 `UESTC`
-- 接下来的每三列：队员姓名、队员学院，队员学号
+- 接下来的每四列：队员姓名、队员学院，队员学号，队员 T 恤衫大小
 - 最后一列是一个字符串，如果队员中存在非认证队员，则为 `observer`，否则为 `participant`
 
 #### 权限
