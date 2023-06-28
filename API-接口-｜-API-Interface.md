@@ -1,4 +1,4 @@
-### `/api/`
+### `/`
 
 #### 方法
 
@@ -20,7 +20,7 @@
 
 任意用户。
 
-### `/api/getIDSchool`
+### `/getIDSchool`
 
 #### 方法
 
@@ -47,13 +47,11 @@
 
 其中 `<id>` 为学院 ID，`<school_name>` 为学院名称，ID 与名称一一对应，并且在服务中 ID 是学院的唯一标识。
 
-响应数据中会包含学院总数，为 `total` 字段中的值。
-
 #### 权限
 
 任意用户。
 
-### `/api/getContestInfo`
+### `/getContestInfo`
 
 #### 方法
 
@@ -71,10 +69,11 @@
 
 ``` go
 type ContestInfo struct {
-	Name      string `json:"name"`
-	StartTime string `json:"start_time"`
-	EndTime   string `json:"end_time"`
-	Note      string `json:"note"`
+	Name       string   `json:"name"`
+	StartTime  string   `json:"start_time"`
+	EndTime    string   `json:"end_time"`
+	Note       string   `json:"note"`
+	TshirtSize []string `json:"tshirt_size"`
 }
 ```
 
@@ -83,12 +82,13 @@ type ContestInfo struct {
 - `start_time`：报名开始时间
 - `end_time`：报名结束时间
 - `note`：注意事项
+- `tshirt_size`：T 恤衫尺码
 
 #### 权限
 
 任意用户。
 
-### `/api/verifyEmail`
+### `/sendEmail`
 
 #### 方法
 
@@ -101,13 +101,15 @@ type ContestInfo struct {
 #### 请求数据结构
 
 ``` go
-type EmailVerification struct {
-	Email string `json:"email"`
-	Type  string `json:"type"`
+type EmailVerificationReq struct {
+	StuID *string `json:"stuid,omitempty"`
+	Email *string `json:"email,omitempty"`
+	Type  string  `json:"type"`
 }
 ```
 
 其中：
+- `stuid`：要验证的学号
 - `email`：要验证的邮箱
 - `type`：当前操作类型
 
@@ -119,7 +121,7 @@ type EmailVerification struct {
 
 任意用户。
 
-### `/api/register`
+### `/register`
 
 #### 方法
 
@@ -132,26 +134,26 @@ type EmailVerification struct {
 #### 请求数据结构
 
 ``` go
-type UserRegister struct {
-	Name       string `json:"name"`
-	Email      string `json:"email"`
-	School     int    `json:"school"`
-	StuID      string `json:"stuid"`
-	Tshirt     string `json:"tshirt"`
-	EmailToken string `json:"email_token"`
-	PwdToken   string `json:"pwd_token"`
-	Action     string `json:"action"`
+type UserRegisterReq struct {
+	Name       string  `json:"name"`
+	School     int     `json:"school"`
+	Email      *string `json:"email,omitempty"`
+	StuID      *string `json:"stuid,omitempty"`
+	Tshirt     string  `json:"tshirt"`
+	EmailToken string  `json:"email_token"`
+	PwdToken   string  `json:"pwd_token"`
+	Action     string  `json:"action"`
 }
 ```
 
 其中：
 - `name`：用户真实姓名
-- `email`：用户邮箱
 - `school`：用户学院 ID
+- `email`：用户邮箱
 - `stuid`：用户学号
 - `tshirt`：用户 T 恤衫大小
 - `email_token`：邮箱验证码，用户需要先请求一个邮箱验证码
-- `pwd_token`：密码加密后的值
+- `pwd_token`：用户密码
 - `action`：当前在进行的操作，应为一常量字符串 `register`
 
 #### 响应数据结构
@@ -162,7 +164,7 @@ type UserRegister struct {
 
 任意用户。
 
-### `/api/login`
+### `/login`
 
 #### 方法
 
