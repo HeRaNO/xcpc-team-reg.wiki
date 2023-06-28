@@ -177,31 +177,27 @@ type UserRegisterReq struct {
 #### 请求数据结构
 
 ``` go
-type UserLogin struct {
-	Email    string `json:"email"`
-	PwdToken string `json:"pwd"`
+type UserLoginReq struct {
+	StuID    *string `json:"stuid,omitempty"`
+	Email    *string `json:"email,omitempty"`
+	PwdToken string  `json:"pwd"`
 }
 ```
 
 其中：
+- `stuid`：用户学号
 - `email`：用户邮箱
-- `pwd`：密码加密后的值
+- `pwd`：用户密码
 
 #### 响应数据结构
 
-返回一个字符串，为用户的 JWT。以后任何操作都应将 JWT 附属在请求头的 Authorization 字段中，如下形式：
-
-``` plain
-Authorization: Bearer <JWT>
-```
-
-其中 `<JWT>` 为用户的 JWT。
+返回一个常量字符串 `ok`。同时后端会在此 Session 中保留 Session cookie，前端并无感知。
 
 #### 权限
 
 任意未登录的用户。
 
-### `/api/forgot`
+### `/forgot`
 
 #### 方法
 
@@ -214,18 +210,20 @@ Authorization: Bearer <JWT>
 #### 请求数据结构
 
 ``` go
-type UserResetPwd struct {
-	Email      string `json:"email"`
-	EmailToken string `json:"email_token"`
-	PwdToken   string `json:"pwd_token"`
-	Action     string `json:"action"`
+type UserResetPwdReq struct {
+	StuID      *string `json:"stuid,omitempty"`
+	Email      *string `json:"email,omitempty"`
+	EmailToken string  `json:"email_token"`
+	PwdToken   string  `json:"pwd_token"`
+	Action     string  `json:"action"`
 }
 ```
 
 其中：
+- `stuid`：用户学号
 - `email`：用户邮箱
 - `email_token`：邮箱验证码，用户需要先请求一个邮箱验证码
-- `pwd_token`：密码加密后的值
+- `pwd_token`：用户密码
 - `action`：当前在进行的操作，应为一常量字符串 `reset`
 
 #### 响应数据结构
@@ -236,7 +234,7 @@ type UserResetPwd struct {
 
 任意未登录的用户。
 
-### `/api/logout`
+### `/logout`
 
 #### 方法
 
@@ -258,7 +256,7 @@ type UserResetPwd struct {
 
 任意登录的用户。
 
-### `/api/getUserInfo`
+### `/getUserInfo`
 
 #### 方法
 
@@ -277,7 +275,7 @@ type UserResetPwd struct {
 ``` go
 type UserInfo struct {
 	Name       string `json:"name"`
-	School     string `json:"school"`
+	School     int    `json:"school"`
 	StuID      string `json:"stuid"`
 	BelongTeam int64  `json:"teamid"`
 	Tshirt     string `json:"tshirt"`
@@ -291,13 +289,13 @@ type UserInfo struct {
 - `stuid`：用户学号
 - `teamid`：用户所属队伍编号，`0` 为未加入任何队伍
 - `tshirt`：用户 T 恤衫大小
-- `is_uestc_stu`：是否已经认证，`1` 表示已认证，`0` 表示未认证
+- `is_uestc_stu`：是否使用学号注册，`1` 表示是，`0` 表示不是
 
 #### 权限
 
 任意登录的用户。
 
-### `/api/getTeamInfo`
+### `/getTeamInfo`
 
 #### 方法
 
@@ -340,7 +338,7 @@ type TeamInfo struct {
 
 任意登录的用户。
 
-### `/api/modifyUserInfo`
+### `/modifyUserInfo`
 
 #### 方法
 
@@ -354,10 +352,9 @@ type TeamInfo struct {
 
 ``` go
 type UserInfoModifyReq struct {
-	Name   string  `json:"name"`
-	School int     `json:"school"`
-	Tshirt string  `json:"tshirt"`
-	StuID  *string `json:"stuid,omitempty"`
+	Name   *string `gorm:"column:user_name" json:"name,omitempty"`
+	School *int    `gorm:"column:school" json:"school,omitempty"`
+	Tshirt *string `gorm:"column:tshirt" json:"tshirt,omitempty"`
 }
 ```
 
@@ -365,7 +362,6 @@ type UserInfoModifyReq struct {
 - `name`：用户真实姓名
 - `school`：用户学院
 - `tshirt`：用户 T 恤衫大小
-- `stuid`：用户学号
 
 #### 响应数据结构
 
@@ -375,64 +371,7 @@ type UserInfoModifyReq struct {
 
 任意登录的用户。
 
-#### 副作用
-
-如果修改一个已经认证的学号，原学号和新学号都将取消认证状态。
-
-### `/api/verifyStuID`
-
-#### 方法
-
-`POST`
-
-#### 作用
-
-用户认证学生身份。
-
-#### 请求数据结构
-
-``` go
-type UserVerifyStu struct {
-	EmailToken string `json:"email_token"`
-	Action     string `json:"action"`
-}
-```
-
-其中：
-- `email_token`：邮箱验证码，在请求此接口前应先用学生邮箱请求 `/api/verifyEmail` 接口，`Type` 的值为常量字符串 `verify`
-- `action`：一常量字符串 `verify`
-
-#### 响应数据结构
-
-返回一个常量字符串 `ok`。
-
-#### 权限
-
-任意登录的用户。
-
-### `/api/sendVerifyEmail`
-
-#### 方法
-
-`POST`
-
-#### 作用
-
-请求发送认证学生身份验证码，直接发送到学生邮箱，邮箱地址由后端拼接。
-
-#### 请求数据结构
-
-不需携带任何数据。
-
-#### 响应数据结构
-
-返回一个常量字符串 `ok`。
-
-#### 权限
-
-任意登录的用户。
-
-### `/api/modifyTeamInfo`
+### `/modifyTeamInfo`
 
 #### 方法
 
@@ -445,9 +384,9 @@ type UserVerifyStu struct {
 #### 请求数据结构
 
 ``` go
-type TeamInfoModify struct {
-	TeamName        string `json:"team_name"`
-	TeamAffiliation string `json:"team_affiliation"`
+type TeamInfoModifyReq struct {
+	TeamName        *string `gorm:"column:team_name" json:"team_name,omitempty"`
+	TeamAffiliation *string `gorm:"column:team_affiliation" json:"team_affiliation,omitempty"`
 }
 ```
 
@@ -463,7 +402,7 @@ type TeamInfoModify struct {
 
 任意登录的用户。
 
-### `/api/createTeam`
+### `/createTeam`
 
 #### 方法
 
@@ -476,9 +415,9 @@ type TeamInfoModify struct {
 #### 请求数据结构
 
 ``` go
-type TeamInfoModify struct {
-	TeamName        string `json:"team_name"`
-	TeamAffiliation string `json:"team_affiliation"`
+type TeamInfoModifyReq struct {
+	TeamName        *string `gorm:"column:team_name" json:"team_name,omitempty"`
+	TeamAffiliation *string `gorm:"column:team_affiliation" json:"team_affiliation,omitempty"`
 }
 ```
 
@@ -488,13 +427,24 @@ type TeamInfoModify struct {
 
 #### 响应数据结构
 
-返回一个常量字符串 `ok`。
+返回如下类型的 JSON 数据：
+
+```go
+type JoinTeamReq struct {
+	TeamID      string `json:"team_id"`
+	InviteToken string `json:"invite_token"`
+}
+```
+
+其中：
+- `team_id`：新创建队伍的 ID
+- `invite_token`：新创建队伍的邀请码
 
 #### 权限
 
 任意登录的用户。
 
-### `/api/joinTeam`
+### `/joinTeam`
 
 #### 方法
 
@@ -525,7 +475,7 @@ type JoinTeamRequest struct {
 
 任意登录的用户。
 
-### `/api/quitTeam`
+### `/quitTeam`
 
 #### 方法
 
