@@ -13,7 +13,6 @@ type Respond struct {
 	Code  int             `json:"code"`
 	Msg   string          `json:"msg"`
 	Data  []interface{}{} `json:"data"`
-	Total *int            `json:"total",omitempty`
 }
 ```
 
@@ -23,13 +22,11 @@ type Respond struct {
 - `msg`：响应信息，若请求状态码为 `0`，则为 `success`，否则为失败原因  
   `msg`: Response message. If the request status code is `0`, the message is `success`. Otherwise, the message is the error message
 - `data`：如果响应成功，则包含响应数据段，否则无此字段  
-  `data`: If the request respond successfully, it contains the data requests. Otherwise, the field is omitted
-- `total`：包含响应数据段中数据组数，只有响应成功的情况下可能包含  
-  `total`: It contains the number of elements in `data`. Only some successful responses will contain this field
+  `data`: If the request responds successfully, it contains the data requests. Otherwise, the field is omitted
 
 ## 错误码 | Error Code
 - `0`：请求成功 / Respond successfully
 - `1000`：内部错误 / Internal server error
 - `1001`：权限不足 / Permission denied
-- `1002`：请求中信息有误 / Wrong info in request
+- `1002`：请求中信息有误 / Wrong info in the request
 - `1003`：不在报名时间段内 / Out of the registration period
