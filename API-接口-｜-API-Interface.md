@@ -111,7 +111,7 @@ type EmailVerificationReq struct {
 其中：
 - `stuid`：要验证的学号
 - `email`：要验证的邮箱
-- `type`：当前操作类型
+- `type`：当前操作类型，和 `action` 对齐。注册时为 `register`，找回密码时为 `reset`
 
 #### 响应数据结构
 
