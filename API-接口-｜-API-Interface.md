@@ -180,14 +180,14 @@ type UserRegisterReq struct {
 type UserLoginReq struct {
 	StuID    *string `json:"stuid,omitempty"`
 	Email    *string `json:"email,omitempty"`
-	PwdToken string  `json:"pwd"`
+	PwdToken string  `json:"pwd_token"`
 }
 ```
 
 其中：
 - `stuid`：用户学号
 - `email`：用户邮箱
-- `pwd`：用户密码
+- `pwd_token`：用户密码
 
 #### 响应数据结构
 
